@@ -1,14 +1,13 @@
 import React from 'react'
 import Main from './Components/Main/Main'
+import ContextProvider from './Context/Context'
 
 const App = () => {
   return (
-    <div className='bg-black min-h-screen'>
+    <ContextProvider>
       <Main />
-    </div>
+    </ContextProvider>
   )
 }
 
 export default App
-
-

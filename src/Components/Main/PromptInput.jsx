@@ -1,45 +1,84 @@
-import React from "react";
-import { assets } from "../../assets/assets";
+import React, { useContext } from 'react'
+import { Context } from '../../Context/Context'
 
+const PromptInput = () => {
+  const {
+    topic,
+    setTopic,
+    difficulty,
+    setDifficulty,
+    questionCount,
+    setQuestionCount,
+    startQuiz
+  } = useContext(Context)
 
-const PromptInput = ({input, setInput , onSent, showresult ,loading}) => {
+  const difficulties = ['easy', 'medium', 'hard']
+  const counts = [5, 10, 15, 20]
 
-  return (    
+  return (
+    <div className="bg-white shadow-xl rounded-2xl p-8 w-full max-w-md flex flex-col gap-5">
       
-    
-    <div className=" flex  sm:px-25 py-4 ">
+      <h1 className="text-3xl font-bold text-black text-center">
+        AI Quiz
+      </h1>
 
-       
       
-      <div className=" w-full sm:w-[880px] md:mx-0 mx-2 flex items-center md:justify-between bg-[var(--bg-light)] rounded-full px-6 py-4">
 
-        {/* Input Field */}
-        <input 
-        onChange={(e) => setInput(e.target.value)} 
-        onKeyDown={(e) => {
-        if (e.key === "Enter" && input.trim()) {
-          onSent(input);
-          setInput("");
-         }
-       }}
-       value={input}
-       type="text"
-       placeholder="Enter a prompt here"
-       className="flex-1 bg-transparent outline-none text-[var(--text-dark)] placeholder:text-[var(--text-med)] sm:text-lg"/>
-        
-        {/* Right Icons */}
+      {/* Input */}
+      <input
+        className="w-full px-4 py-3 border border-gray-light rounded-xl focus:outline-none focus:border-orange transition"
+        type="text"
+        placeholder="Enter topic"
+        value={topic}
+        onChange={(e) => setTopic(e.target.value)}
+        onKeyDown={(e) => e.key === 'Enter' && startQuiz()}
+      />
 
-        <div className="flex items-center gap-2 md:gap-4 ml-4">
-          <img onClick={startListening}  src={assets.mic_icon} alt="mic" className="sm:w-6 w-4 cursor-pointer opacity-70 hover:opacity-100 transition"/>
-          <img onClick={()=>onSent(input)} src={assets.send_icon} alt="send" className="sm:w-6  w-4 cursor-pointer opacity-70 hover:opacity-100 transition"/>
-        </div>
-        
+      {/* Difficulty Buttons */}
+      <div className="flex flex-wrap gap-2 justify-center">
+        {difficulties.map((d) => (
+          <button
+            key={d}
+            className={`px-4 py-2 rounded-full border text-sm capitalize transition
+              ${difficulty === d
+                ? 'bg-[var(--orange)] text-white border-[var(--orange)]'
+                : 'border-gray-light text-gray hover:border-[var(--orange)]'
+              }`}
+            onClick={() => setDifficulty(d)}
+          >
+            {d}
+          </button>
+        ))}
       </div>
 
+      {/* Question Count */}
+      <div className="flex flex-wrap gap-2 justify-center">
+        {counts.map((c) => (
+          <button
+            key={c}
+            className={`px-4 py-2 rounded-full border text-sm transition
+              ${questionCount === c
+                ? 'bg-[var(--orange)] text-white border-[var(--orange)]'
+                : 'border-gray-light text-gray hover:border-[var(--orange)]'
+              }`}
+            onClick={() => setQuestionCount(c)}
+          >
+            {c}
+          </button>
+        ))}
+      </div>
+
+      {/* Start Button */}
+      <button
+        className="w-full bg-[var(--orange)] text-white py-3 rounded-xl font-medium disabled:opacity-50 disabled:cursor-not-allowed  transition"
+        onClick={startQuiz}
+        disabled={!topic.trim()}
+      >
+        Start Quiz
+      </button>
+
     </div>
-     
+  )
+}
 
-  );
-};
-
-export default PromptInput;
+export default PromptInput
