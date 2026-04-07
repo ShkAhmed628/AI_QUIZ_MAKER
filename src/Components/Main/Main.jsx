@@ -23,7 +23,7 @@ const Loading = () => (
   <div className="bg-white shadow-lg rounded-2xl p-8 flex flex-col items-center gap-6">
     <h2 className="text-2xl font-semibold text-black">Generating Quiz...</h2>
 
-    <div className="w-10 h-10 border-4 border-gray-light border-t-orange rounded-full animate-spin" />
+    <div className="w-10 h-10 border-4 border-gray-light border-t-[var(--orange)] rounded-full animate-spin" />
 
     <p className="text-sm text-gray-light">
       AI is crafting your questions
